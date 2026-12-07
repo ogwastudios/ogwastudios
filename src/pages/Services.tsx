@@ -1,126 +1,96 @@
 import { PageTransition } from '../components/PageTransition';
-import { Film, Sparkles, Compass, MessageSquare, Mic, Globe2, ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
-const servicesList = [
+const divisions = [
   {
-    num: "01",
-    cat: "FILM & TV PRODUCTION",
-    desc: "From concept to screen, we produce feature films, television projects, documentaries, branded films, and short-form content. Our services span development, production, post-production, sound design, color grading, soundtrack creation, voice recording, and final delivery.",
-    icon: <Film className="w-6 h-6 text-[#EBC325]" />
+    num: '01',
+    name: 'Studios',
+    tagline: 'Film & Creative Production',
+    desc: 'From original films and documentaries to commissioned productions and brand storytelling, OGWA Studios develops and produces visually compelling stories for audiences, organisations and brands.',
+    listLabel: 'Our capabilities',
+    items: ['Film & Documentary Production', 'Creative Development & Direction', 'Brand Films & Campaigns', 'Audio & Visual Production'],
+    cta: 'Explore OGWA Studios',
+    href: '/studios',
   },
   {
-    num: "02",
-    cat: "STORY DEVELOPMENT & NARRATIVE STRATEGY",
-    desc: "We help individuals, organizations, brands, and creators uncover, refine, and communicate their stories. From screenplays and pitch decks to founder narratives, creative branding, and campaign concepts, we transform ideas into compelling storytelling frameworks.",
-    icon: <Sparkles className="w-6 h-6 text-[#EBC325]" />
+    num: '02',
+    name: 'Stream',
+    tagline: 'Film. Discover. Experience.',
+    desc: 'A home for compelling short-form storytelling. OGWA Stream brings together OGWA Originals, independent productions and emerging filmmakers, creating opportunities for distinctive stories to reach new audiences.',
+    listLabel: 'Our focus',
+    items: ['OGWA Originals', 'Independent Films', 'Emerging Filmmakers', 'Film Distribution & Streaming'],
+    cta: 'Explore OGWA Stream',
+    // Stream is not live yet: linked only in local development.
+    href: import.meta.env.DEV ? '/stream' : null,
   },
   {
-    num: "03",
-    cat: "CREATIVE DIRECTION",
-    desc: "We develop creative visions that guide projects from concept to execution. Whether for films, television commercials, music videos, product campaigns, corporate photography, live experiences, or digital content, we shape the artistic language that drives audience connection.",
-    icon: <Compass className="w-6 h-6 text-[#EBC325]" />
+    num: '03',
+    name: 'Publishing',
+    tagline: 'Stories Beyond the Screen.',
+    desc: 'We publish, develop and preserve stories in written form. From original literary works to commissioned publications and editorial projects, OGWA Publishing creates space for stories to be read, shared and remembered.',
+    listLabel: 'Our offerings',
+    items: ['Books & Literary Publishing', 'Editorial & Publications', 'Commissioned Writing & Storytelling', 'Copyright & Publishing Rights'],
+    cta: 'Explore OGWA Publishing',
+    href: '/publishing',
   },
-  {
-    num: "04",
-    cat: "BRANDED CONTENT & COMMUNICATIONS",
-    desc: "We create narrative-driven content that helps brands communicate purpose, build trust, and connect authentically with audiences. Through films, digital campaigns, documentaries, and branded storytelling, we turn messages into meaningful experiences.",
-    icon: <MessageSquare className="w-6 h-6 text-[#EBC325]" />
-  },
-  {
-    num: "05",
-    cat: "AUDIO & VOICE PRODUCTION",
-    desc: "From original film scores and soundtracks to jingles, podcasts, voice acting, and audio storytelling, we produce immersive sound experiences that strengthen narratives and elevate audience engagement.",
-    icon: <Mic className="w-6 h-6 text-[#EBC325]" />
-  },
-  {
-    num: "06",
-    cat: "CULTURAL IMPACT CAMPAIGNS",
-    desc: "We partner with organizations, institutions, and brands to design campaigns that foster awareness, representation, and community engagement. Through storytelling, media activations, community gatherings, screenings, and advocacy-driven content, we help meaningful conversations reach the people who matter most.",
-    icon: <Globe2 className="w-6 h-6 text-[#EBC325]" />
-  }
 ];
+
+const CTA = 'inline-block border-b border-[#EBC325] pb-2 text-sm font-bold uppercase tracking-[0.2em] text-[#EBC325] transition-colors hover:border-white hover:text-white';
 
 export const Services = () => {
   return (
     <PageTransition>
-      <section className="py-28 bg-[#050505] min-h-screen relative overflow-hidden">
-        {/* Cinematic ambient background glow */}
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] bg-radial from-[#EBC325]/5 to-transparent pointer-events-none rounded-full blur-3xl"></div>
-
-        <div className="container mx-auto px-6 max-w-7xl relative z-10">
-          
-          {/* Header Area */}
-          <div className="max-w-3xl mb-24 text-left">
-            <div className="flex items-center gap-2 mb-6">
-              <span className="w-8 h-[1px] bg-[#EBC325]"></span>
-              <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-[#EBC325]">EXPERTISE</span>
-            </div>
-            <h1 className="text-4xl md:text-6xl font-light uppercase tracking-tighter text-white mb-8 leading-none">
-              Services & <br />
-              <span className="font-light text-[#EBC325]">Capabilities.</span>
+      <section className="bg-[#050505] pt-28 pb-32">
+        <div className="container mx-auto px-6 max-w-6xl">
+          <header className="pb-20 md:pb-32">
+            <p className="mb-8 text-xs font-bold uppercase tracking-[0.3em] text-[#EBC325]">What we do</p>
+            <h1 className="text-5xl md:text-8xl font-light uppercase leading-[0.95] tracking-tighter text-white">
+              Three divisions.<br />
+              <span className="text-[#EBC325]">One creative vision.</span>
             </h1>
-            <p className="text-base md:text-lg text-gray-400 font-light leading-relaxed">
-              We offer a dedicated suite of storytelling and master-class production services built to convey authentic culture and emotionally resonate with audiences global and local.
+            <p className="mt-10 max-w-2xl text-lg md:ml-auto md:text-xl font-light leading-relaxed text-gray-300">
+              OGWA brings stories to life across film, digital experiences and publishing. Through our three divisions, we develop, produce, distribute and publish original and commissioned works that connect people, preserve perspectives and inspire meaningful engagement.
             </p>
-          </div>
+          </header>
 
-          {/* Service Listing Bento Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-24">
-            {servicesList.map((service, idx) => (
-              <div 
-                key={idx}
-                className="group bg-[#0e0e0e] border border-white/5 p-8 rounded-2xl hover:border-[#EBC325]/30 transition-all duration-300 flex flex-col justify-between text-left"
-              >
-                <div>
-                  <div className="flex justify-between items-center mb-8">
-                    <span className="text-xs font-mono font-bold text-[#EBC325]/60 group-hover:text-[#EBC325] transition-colors">
-                      {service.num}
-                    </span>
-                    <span className="w-8 h-[1px] bg-white/10 group-hover:bg-[#EBC325]/30 transition-colors"></span>
-                  </div>
+          {divisions.map((division) => (
+            <article key={division.num} className="grid gap-10 border-t border-white/15 py-16 md:grid-cols-12 md:py-28">
+              <div className="md:col-span-5 md:sticky md:top-28 md:self-start">
+                <p className="text-sm font-bold tracking-[0.3em] text-gray-500">{division.num}</p>
+                <h2 className="mt-4 uppercase leading-none tracking-tighter text-white">
+                  <span className="block text-lg tracking-[0.3em] text-[#EBC325]">OGWA</span>
+                  <span className="mt-2 block text-5xl lg:text-6xl font-light">{division.name}</span>
+                </h2>
+                <p className="mt-5 text-lg font-light text-gray-400">{division.tagline}</p>
+              </div>
 
-                  <div className="w-12 h-12 rounded-xl bg-white/5 flex items-center justify-center mb-6">
-                    {service.icon}
-                  </div>
+              <div className="md:col-span-7">
+                <p className="text-2xl md:text-3xl font-light leading-snug text-white">{division.desc}</p>
 
-                  <h3 className="text-xl font-bold text-white uppercase tracking-tight mb-4 group-hover:text-[#EBC325] transition-colors leading-snug">
-                    {service.cat}
-                  </h3>
-                  
-                  <p className="text-xs md:text-sm text-gray-400 leading-relaxed">
-                    {service.desc}
-                  </p>
-                </div>
+                <h3 className="mt-14 mb-2 text-xs font-bold uppercase tracking-[0.3em] text-gray-500">{division.listLabel}</h3>
+                <ul>
+                  {division.items.map((item) => (
+                    <li key={item} className="border-b border-white/10 py-4 text-lg font-light text-gray-200">{item}</li>
+                  ))}
+                </ul>
 
-                <div className="pt-6 mt-8 border-t border-white/5">
-                  <Link 
-                    to="/contact" 
-                    className="text-[10px] uppercase tracking-widest font-bold text-[#EBC325]/80 hover:text-white transition-colors inline-flex items-center gap-1.5"
-                  >
-                    Enquire for details <ArrowRight className="w-3.5 h-3.5" />
-                  </Link>
+                <div className="mt-12">
+                  {division.href ? (
+                    <Link to={division.href} className={CTA}>{division.cta} →</Link>
+                  ) : (
+                    <p className="text-sm font-bold uppercase tracking-[0.2em] text-gray-500">Coming soon</p>
+                  )}
                 </div>
               </div>
-            ))}
-          </div>
+            </article>
+          ))}
 
-          {/* Quick Connect Area */}
-          <div className="bg-[#0e0e0e] rounded-3xl p-12 text-center border border-white/5 relative overflow-hidden">
-            <div className="absolute top-0 right-0 w-64 h-64 bg-radial from-[#EBC325]/10 to-transparent blur-xl pointer-events-none"></div>
-            
-            <div className="relative z-10 max-w-2xl mx-auto">
-              <h3 className="text-2xl md:text-3xl font-bold uppercase text-white mb-4">Have a story waiting to be told?</h3>
-              <p className="text-gray-400 text-xs md:text-sm leading-relaxed mb-8">
-                Let's sit down, outline your objective narratives, map your target community audiences, and construct a classic, gripping work of art.
-              </p>
-              <Link to="/contact" className="btn-primary inline-flex items-center gap-2">
-                Get In Touch
-                <ArrowRight className="w-4 h-4" />
-              </Link>
-            </div>
+          <div className="border-t border-white/15 pt-20 md:pt-28">
+            <h2 className="max-w-3xl text-4xl md:text-6xl font-light uppercase leading-none tracking-tighter text-white">
+              Have a story waiting to be told?
+            </h2>
+            <Link to="/contact" className="btn-primary mt-10 inline-block">Get in touch</Link>
           </div>
-
         </div>
       </section>
     </PageTransition>

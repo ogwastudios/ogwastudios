@@ -12,6 +12,7 @@ import { Partners } from './pages/Partners';
 import { Contact } from './pages/Contact';
 import { Stream } from './pages/Stream';
 import { Publishing } from './pages/Publishing';
+import { Studios } from './pages/Studios';
 
 function AnimatedRoutes() {
   const location = useLocation();
@@ -32,6 +33,7 @@ function AnimatedRoutes() {
           <Route path="/services" element={<Services />} />
           {import.meta.env.DEV && <Route path="/stream" element={<Stream />} />}
           <Route path="/publishing" element={<Publishing />} />
+          <Route path="/studios" element={<Studios />} />
           <Route path="/projects" element={<Projects />} />
           <Route path="/impact" element={<Impact />} />
           <Route path="/foundation" element={<Foundation />} />
