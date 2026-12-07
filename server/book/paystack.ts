@@ -32,4 +32,7 @@ export async function startPayment(order: Order): Promise<string> {
 export const verifyPayment = (reference: string): Promise<unknown> =>
   call(`/transaction/verify/${encodeURIComponent(reference)}`);
 
+export const listPayments = (page: number, perPage: number): Promise<any[]> =>
+  call(`/transaction?status=success&perPage=${perPage}&page=${page}`);
+
 export const isReference = (value: string | null): value is string => !!value && /^bb_[a-f0-9]{24}$/.test(value);
