@@ -31,7 +31,7 @@ function AnimatedRoutes() {
           <Route path="/about" element={<About />} />
           <Route path="/services" element={<Services />} />
           {import.meta.env.DEV && <Route path="/stream" element={<Stream />} />}
-          {import.meta.env.DEV && <Route path="/publishing" element={<Publishing />} />}
+          <Route path="/publishing" element={<Publishing />} />
           <Route path="/projects" element={<Projects />} />
           <Route path="/impact" element={<Impact />} />
           <Route path="/foundation" element={<Foundation />} />
