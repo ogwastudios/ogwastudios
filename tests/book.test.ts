@@ -54,12 +54,12 @@ describe('prices', () => {
   const metadata = { product: 'blue-biro', order: paperback };
   const paid = { status: 'success', currency: 'NGN', metadata };
 
-  it('charges 21,000 naira for the e-book and 27,000 for the paperback', () => {
-    expect(PRICE_KOBO).toEqual({ ebook: 2_100_000, paperback: 2_700_000 });
+  it('charges 27,000 naira for both the e-book and the paperback', () => {
+    expect(PRICE_KOBO).toEqual({ ebook: 2_700_000, paperback: 2_700_000 });
   });
 
   it('adds Paystack’s charge so OGWA receives the full price', () => {
-    expect(totalKobo('ebook')).toBe(2_142_132);
+    expect(totalKobo('ebook')).toBe(2_751_270);
     expect(totalKobo('paperback')).toBe(2_751_270);
     for (const format of ['ebook', 'paperback'] as const) {
       const total = totalKobo(format);
@@ -69,8 +69,15 @@ describe('prices', () => {
     }
   });
 
-  it('refuses a paperback paid at the e-book price', () => {
-    expect(readPaidOrder({ ...paid, amount: 2_100_000 })).toBeNull();
+  it('honours e-books bought at 21,000 before the price rose, and nothing cheaper since', () => {
+    const ebook = { ...paid, amount: 2_100_000, metadata: { product: 'blue-biro', order: { format: 'ebook', email: 'ada@example.com' } } };
+    expect(readPaidOrder({ ...ebook, paid_at: '2026-12-07T09:00:00.000Z' })?.format).toBe('ebook');
+    expect(readPaidOrder({ ...ebook, paid_at: '2026-12-09T09:00:00.000Z' })).toBeNull();
+    expect(readPaidOrder(ebook)).toBeNull();
+  });
+
+  it('refuses an underpaid paperback', () => {
+    expect(readPaidOrder({ ...paid, amount: 2_100_000, paid_at: '2026-12-07T09:00:00.000Z' })).toBeNull();
     expect(readPaidOrder({ ...paid, amount: 2_700_000 })?.format).toBe('paperback');
   });
 });
