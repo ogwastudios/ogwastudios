@@ -1,5 +1,9 @@
 export const PRODUCT = 'blue-biro';
-export const PRICE_KOBO = 21_000 * 100;
+export const PRICE_KOBO = { ebook: 21_000 * 100, paperback: 27_000 * 100 };
+
+// The buyer covers Paystack's local fee of 1.5% + ₦100 (its ₦2,000 cap is far above these prices).
+export const totalKobo = (format: keyof typeof PRICE_KOBO): number =>
+  Math.ceil((PRICE_KOBO[format] + 100_00) / (1 - 0.015));
 
 export const DELIVERY_FIELDS = ['name', 'phone', 'address', 'city', 'state', 'country'] as const;
 type DeliveryField = (typeof DELIVERY_FIELDS)[number];
@@ -36,10 +40,11 @@ export function readPaidOrder(transaction: unknown): Order | null {
     currency?: string;
     metadata?: { product?: string; order?: unknown };
   };
-  if (data.status !== 'success' || data.currency !== 'NGN' || !((data.amount ?? 0) >= PRICE_KOBO)) return null;
+  if (data.status !== 'success' || data.currency !== 'NGN') return null;
   if (data.metadata?.product !== PRODUCT) return null;
   const parsed = parseOrder(data.metadata.order);
-  return parsed.ok ? parsed.order : null;
+  if (parsed.ok === false) return null;
+  return (data.amount ?? 0) >= PRICE_KOBO[parsed.order.format] ? parsed.order : null;
 }
 
 export function paidTime(transaction: unknown): number {

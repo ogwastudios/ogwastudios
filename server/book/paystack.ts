@@ -1,6 +1,6 @@
 import { randomBytes } from 'node:crypto';
 import { requireEnv } from './env.js';
-import { PRICE_KOBO, PRODUCT, type Order } from './order.js';
+import { PRODUCT, totalKobo, type Order } from './order.js';
 
 async function call(path: string, body?: unknown): Promise<any> {
   const response = await fetch(`https://api.paystack.co${path}`, {
@@ -20,7 +20,7 @@ export async function startPayment(order: Order): Promise<string> {
   }));
   const data = await call('/transaction/initialize', {
     email: order.email,
-    amount: PRICE_KOBO,
+    amount: totalKobo(order.format),
     currency: 'NGN',
     reference: `bb_${randomBytes(12).toString('hex')}`,
     callback_url: `${requireEnv('SITE_URL')}/publishing`,
