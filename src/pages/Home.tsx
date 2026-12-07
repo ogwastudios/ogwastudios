@@ -57,7 +57,7 @@ export const Home = () => {
             transition={{ delay: 0.4 }}
             className="flex flex-col sm:flex-row items-center justify-center gap-4"
           >
-            <Link to="/projects" className="btn-primary flex items-center gap-3">
+            <Link to="/studios" className="btn-primary flex items-center gap-3">
               Watch Our Work
               <ArrowRight className="w-4 h-4" />
             </Link>
@@ -125,7 +125,7 @@ export const Home = () => {
                 Stories <span className="font-bold text-[#EBC325]">In Focus</span>
               </h2>
             </div>
-            <Link to="/projects" className="btn-outline inline-flex items-center gap-2 py-3 px-6 text-xs">
+            <Link to="/studios" className="btn-outline inline-flex items-center gap-2 py-3 px-6 text-xs">
               View All Works
               <ArrowRight className="w-4 h-4" />
             </Link>
@@ -173,7 +173,6 @@ export const Home = () => {
             ))}
           </div>
         </div>
-
       </section>
     </PageTransition>
   );
