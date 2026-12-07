@@ -4,6 +4,14 @@ import tabsPoster from '../assets/images/crest-tabs.jpeg';
 
 const storiesList = [
   {
+    title: "Film production company takes HIV awareness campaign to 5 Nigerian universities ahead of World AIDS Day",
+    url: "https://www.pulse.ng/story/ogwa-studios-hiv-awareness-campaign-bi30-film-2026112115512825638",
+    image: "https://sportal365images.com/process/smp-images-production/pulse.ng/21112026/c0704dec-abba-473d-8715-3ec5abb03c2a.jpg?operations=crop(0:478:942:1008),autocrop(1200:630)",
+    desc: "OGWA Studios launches a 5-university campus campaign featuring short film 'BI30: The Courage to Know' to spark HIV awareness ahead of World AIDS Day.",
+    readTime: "News",
+    tag: "PULSE"
+  },
+  {
     title: "OGWA Studios Turns One, Launches Publishing Arm With “Blue Biro”",
     url: "https://thenollywoodreporter.com/news/ogwa-studios-turns-one-launches-publishing-arm-blue-biro/",
     image: "https://i0.wp.com/thenollywoodreporter.com/wp-content/uploads/2026/09/IMG_5585.webp",
