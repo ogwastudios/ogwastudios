@@ -7,10 +7,10 @@ export const devApi = (): Plugin => ({
   configureServer(server) {
     server.middlewares.use(async (req, res, next) => {
       const url = new URL(req.url ?? '/', `http://${req.headers.host}`);
-      const route = url.pathname.match(/^\/api\/book\/(checkout|confirm|download|webhook)$/);
+      const route = url.pathname.match(/^\/api\/((?:book\/(?:checkout|confirm|download|webhook))|(?:admin\/(?:session|orders|stats))|track)$/);
       if (!route) return next();
       try {
-        const module = await server.ssrLoadModule(`/api/book/${route[1]}.ts`);
+        const module = await server.ssrLoadModule(`/api/${route[1]}.ts`);
         const handler = module[req.method ?? 'GET'];
         if (!handler) return res.writeHead(405).end();
         const chunks: Buffer[] = [];
