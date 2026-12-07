@@ -1,5 +1,9 @@
 export const PRODUCT = 'blue-biro';
-export const PRICE_KOBO = { ebook: 21_000 * 100, paperback: 27_000 * 100 };
+export const PRICE_KOBO = { ebook: 27_000 * 100, paperback: 27_000 * 100 };
+
+// The e-book was 21,000 until this moment; those buyers keep their download.
+const EBOOK_PRICE_RAISED = Date.parse('2026-12-08T00:00:00Z');
+const OLD_EBOOK_KOBO = 21_000 * 100;
 
 // The buyer covers Paystack's local fee of 1.5% + ₦100 (its ₦2,000 cap is far above these prices).
 export const totalKobo = (format: keyof typeof PRICE_KOBO): number =>
@@ -35,6 +39,7 @@ export function parseOrder(input: unknown): Parsed {
 
 export function readPaidOrder(transaction: unknown): Order | null {
   const data = (transaction ?? {}) as {
+    paid_at?: string;
     status?: string;
     amount?: number;
     currency?: string;
@@ -44,7 +49,9 @@ export function readPaidOrder(transaction: unknown): Order | null {
   if (data.metadata?.product !== PRODUCT) return null;
   const parsed = parseOrder(data.metadata.order);
   if (parsed.ok === false) return null;
-  return (data.amount ?? 0) >= PRICE_KOBO[parsed.order.format] ? parsed.order : null;
+  const boughtAtOldPrice = parsed.order.format === 'ebook' && Date.parse(data.paid_at ?? '') < EBOOK_PRICE_RAISED;
+  const minimum = boughtAtOldPrice ? OLD_EBOOK_KOBO : PRICE_KOBO[parsed.order.format];
+  return (data.amount ?? 0) >= minimum ? parsed.order : null;
 }
 
 export function paidTime(transaction: unknown): number {
