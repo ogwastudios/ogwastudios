@@ -1,3 +1,4 @@
+import { lazy, Suspense, useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'motion/react';
 import { Layout } from './components/Layout';
@@ -14,8 +15,15 @@ import { Stream } from './pages/Stream';
 import { Publishing } from './pages/Publishing';
 import { Studios } from './pages/Studios';
 
+const Admin = lazy(() => import('./pages/Admin'));
+
 function AnimatedRoutes() {
   const location = useLocation();
+
+  useEffect(() => {
+    if (!import.meta.env.PROD) return;
+    fetch('/api/track', { method: 'POST', body: JSON.stringify({ path: location.pathname }), keepalive: true }).catch(() => {});
+  }, [location.pathname]);
 
   return (
     <AnimatePresence mode="wait">
@@ -46,12 +54,21 @@ function AnimatedRoutes() {
   );
 }
 
+// The team dashboard stands alone, without the public menu and footer.
+function Site() {
+  const { pathname } = useLocation();
+  if (pathname === '/admin') return <Suspense fallback={null}><Admin /></Suspense>;
+  return (
+    <Layout>
+      <AnimatedRoutes />
+    </Layout>
+  );
+}
+
 export default function App() {
   return (
     <Router>
-      <Layout>
-        <AnimatedRoutes />
-      </Layout>
+      <Site />
     </Router>
   );
 }
