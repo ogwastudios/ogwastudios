@@ -6,11 +6,15 @@ import { Logo } from './Logo';
 
 const navLinks = [
   { name: 'Home', href: '/' },
-  { name: 'About', href: '/about' },
   { name: 'Services', href: '/services' },
-  { name: 'Projects', href: '/projects' },
-  { name: 'Impact', href: '/impact' },
-  { name: 'OGWA Foundation', href: '/foundation' },
+  // Not live yet: shown only in local development.
+  ...(import.meta.env.DEV
+    ? [
+        { name: 'Stream', href: '/stream' },
+        { name: 'Publishing', href: '/publishing' },
+      ]
+    : []),
+  { name: 'Foundation', href: '/foundation' },
   { name: 'Stories', href: '/stories' },
   { name: 'Partners', href: '/partners' },
   { name: 'Contact', href: '/contact' },
