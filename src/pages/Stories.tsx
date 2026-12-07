@@ -1,12 +1,22 @@
 import { PageTransition } from '../components/PageTransition';
 import { ExternalLink, Clock, BookOpen } from 'lucide-react';
 import tabsPoster from '../assets/images/crest-tabs.jpeg';
+import pulseBi30Image from '../assets/images/stories/pulse-bi30.webp';
+import nollywoodOneYearImage from '../assets/images/stories/nollywood-one-year.webp';
+import guardianVisibilityImage from '../assets/images/stories/guardian-visibility.webp';
+import staypinchedYearTwoImage from '../assets/images/stories/staypinched-year-two.webp';
+import pmnewsWomenImage from '../assets/images/stories/pmnews-women.webp';
+import nollywoodZoeCastImage from '../assets/images/stories/nollywood-zoe-cast.webp';
+import tribuneBi30CastImage from '../assets/images/stories/tribune-bi30-cast.webp';
+import rededitZoeImage from '../assets/images/stories/rededit-zoe.webp';
+import ranksafricaBeyondFrameImage from '../assets/images/stories/ranksafrica-beyond-frame.webp';
+import businessdayOwnTableImage from '../assets/images/stories/businessday-own-table.webp';
 
 const storiesList = [
   {
     title: "Film production company takes HIV awareness campaign to 5 Nigerian universities ahead of World AIDS Day",
     url: "https://www.pulse.ng/story/ogwa-studios-hiv-awareness-campaign-bi30-film-2026112115512825638",
-    image: "https://sportal365images.com/process/smp-images-production/pulse.ng/21112026/c0704dec-abba-473d-8715-3ec5abb03c2a.jpg?operations=crop(0:478:942:1008),autocrop(1200:630)",
+    image: pulseBi30Image,
     desc: "OGWA Studios launches a 5-university campus campaign featuring short film 'BI30: The Courage to Know' to spark HIV awareness ahead of World AIDS Day.",
     readTime: "News",
     tag: "PULSE"
@@ -14,7 +24,7 @@ const storiesList = [
   {
     title: "OGWA Studios Turns One, Launches Publishing Arm With “Blue Biro”",
     url: "https://thenollywoodreporter.com/news/ogwa-studios-turns-one-launches-publishing-arm-blue-biro/",
-    image: "https://i0.wp.com/thenollywoodreporter.com/wp-content/uploads/2026/09/IMG_5585.webp",
+    image: nollywoodOneYearImage,
     desc: "OGWA Studios marks its first anniversary by launching OGWA Publishing with founder Prosper Light's second poetry collection, Blue Biro.",
     readTime: "Feature",
     tag: "THE NOLLYWOOD REPORTER"
@@ -22,7 +32,7 @@ const storiesList = [
   {
     title: "‘You cannot afford to remain invisible when you have value to offer’ — Prosper Light",
     url: "https://guardian.ng/news/you-cannot-afford-to-remain-invisible-when-you-have-value-to-offer-prosper-light/",
-    image: "https://cdn.guardian.ng/wp-content/uploads/2026/08/faST3412.webp",
+    image: guardianVisibilityImage,
     desc: "The Founder and Chairman of The Audacity To Be Seen Masterclass, Prosper Light, urges founders, creatives, entrepreneurs and young professionals to take up space and be seen.",
     readTime: "News",
     tag: "THE GUARDIAN NIGERIA"
@@ -30,7 +40,7 @@ const storiesList = [
   {
     title: "Prosper Light on Building OGWA Studios Without Investors",
     url: "https://staypinched.site/read/prosper-light-ogwa-studios-year-two-interview",
-    image: "https://staypinched.site/api/public/img/43a8a03f-16f0-4f93-ac1e-503b97a7a1a2/1791547850484-1005797431.png",
+    image: staypinchedYearTwoImage,
     desc: "Prosper Light tells PINCHED what OGWA Studios' self-funded first year cost him, why Blue Biro was never the plan, and what year two has to prove.",
     readTime: "Interview",
     tag: "PINCHED"
@@ -38,7 +48,7 @@ const storiesList = [
   {
     title: "How OGWA Studios Is Using Documentary Storytelling to Remember Women Behind Nigeria's Unsafe Abortion Crisis",
     url: "https://pmnewsnigeria.com/2026/09/07/how-ogwa-studios-is-using-documentary-storytelling-to-remember-women-behind-nigerias-unsafe-abortion-crisis/",
-    image: "https://cdn.pmnewsnigeria.com/wp-content/uploads/2026/09/DSC_9923.jpg-scaled.jpeg",
+    image: pmnewsWomenImage,
     desc: "P.M. News profiles SHE WAS HERE, a memorial documentary by OGWA Studios and WARDC that centers personal testimony and lived experience to honor women lost to unsafe abortion in Lagos State.",
     readTime: "6 Min Read",
     tag: "PM NEWS"
@@ -55,7 +65,7 @@ const storiesList = [
   {
     title: 'Ebube Nwani, Stephanie Ugbeye on Interpreting the Emotional Weight of "ZOE"',
     url: "https://thenollywoodreporter.com/news/zoe-cast-reflect-on-embodying-roles-and-challenges/",
-    image: "https://thenollywoodreporter.com/wp-content/uploads/2026/06/2-1-4.webp",
+    image: nollywoodZoeCastImage,
     desc: "In an exclusive interview with The Nollywood Reporter, lead actors Ebube Nwani and Stephanie Ugbeye reflect on portraying emotionally demanding characters and bringing the realities of grief, love, and sickle cell disease to life in OGWA Studios' short film, ZOE.",
     readTime: "4 Min Read",
     tag: "THE NOLLYWOOD REPORTER"
@@ -63,7 +73,7 @@ const storiesList = [
   {
     title: "Durotimi Okutagidi, Adeola Awodein to Star in HIV Awareness Film BI30",
     url: "https://tribuneonlineng.com/durotimi-okutagidi-adeola-awodein-to-star-in-hiv-awareness-film-bi30/",
-    image: "https://tribuneonlineng.com/wp-content/uploads/2026/07/Durotimi-Okutagidi-Adeola-Awodein-to-star-in-HIV-awareness-film-BI30-860x502.jpg",
+    image: tribuneBi30CastImage,
     desc: "Nigerian Tribune spotlights BI30, an upcoming OGWA Studios short film that explores HIV awareness through the story of a young man confronting the courage to know his status, starring Durotimi Okutagidi and Adeola Awodein.",
     readTime: "3 Min Read",
     tag: "NIGERIAN TRIBUNE"
@@ -71,7 +81,7 @@ const storiesList = [
   {
     title: "ZOE : A Story of Faith, Loss, and the Questions We Don't Always Answer (Inside OGWA Studios' ZOE) – Rededit Magazine",
     url: "https://rededitmagazine.com/zoe-a-story-of-faith-loss-and-the-questions-we-dont-always-answer-inside-ogwa-studios-zoe/",
-    image: "https://rededitmagazine.com/wp-content/uploads/2026/04/ZOE-Poster-.jpg",
+    image: rededitZoeImage,
     desc: "ZOE follows a 15-year-old girl with Sickle Cell Disease, exploring faith, grief, and family during Easter in a story by OGWA Studios.",
     readTime: "5 Min Read",
     tag: "REDEDIT MAGAZINE"
@@ -79,7 +89,7 @@ const storiesList = [
   {
     title: "Beyond the Frame: How Prosper Light and OGWA Studios Are Redefining Beauty, Belonging, and Bold Storytelling in Nollywood - Ranks Magazine",
     url: "https://ranksafrica.com/beyond-the-frame-how-prosper-light-and-ogwa-studios-are-redefining-beauty-belonging-and-bold-storytelling-in-nollywood/",
-    image: "https://ranksafrica.com/wp-content/uploads/2025/06/IMG_9668-scaled.jpg",
+    image: ranksafricaBeyondFrameImage,
     desc: "At the Heart of Storytelling, There's Prosper Light. Prosper Light is more than a scriptwriter and director—they're one of the most intentional voices reshaping Nollywood today.",
     readTime: "7 Min Read",
     tag: "RANKS AFRICA"
@@ -87,7 +97,7 @@ const storiesList = [
   {
     title: "How actor, Prosper Light, built his own table and invited others in - Businessday NG",
     url: "https://businessday.ng/bd-weekender/article/how-actor-prosper-light-built-his-own-table-and-invited-others-in/",
-    image: "https://cdn.businessday.ng/wp-content/uploads/2025/06/hYlgOJxX-IMG_6117.jpeg",
+    image: businessdayOwnTableImage,
     desc: "That was Prosper Light. Back then, he was showing up for the thrill of the moment, not knowing those simple performances would shape the...",
     readTime: "6 Min Read",
     tag: "BUSINESSDAY"
@@ -130,7 +140,7 @@ export const Stories = () => {
                       <img
                         src={story.image}
                         alt={story.title}
-                        referrerPolicy="no-referrer"
+                        loading={idx < 3 ? "eager" : "lazy"}
                         className={`w-full h-56 object-cover ${story.position ?? "object-center"} transition-transform duration-700 group-hover:scale-105`}
                       />
 
