@@ -3,30 +3,33 @@ import { ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { PageTransition } from '../components/PageTransition';
 import React from 'react';
+import { PosterWall } from '../components/PosterWall';
 import bi30Image from '../assets/images/bi30.jpg';
-import svy from '../assets/images/svy.PNG';
+import sheWasHere from '../assets/images/she-was-here.jpg';
 import rainbowChristmasPoster from '../assets/images/rfc.jpg';
 import sunsglory from '../assets/images/sgs.jpg';
 
 export const Home = () => {
   return (
     <PageTransition>
-      <section className="relative min-h-screen flex flex-col items-center justify-center pt-16 pb-20 overflow-hidden bg-black">
+      <section className="relative min-h-screen flex flex-col items-center justify-center pb-20 overflow-hidden bg-black">
         {/* Cinematic Backdrop Glow */}
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-[600px] bg-radial from-[#EBC325]/5 via-transparent to-transparent pointer-events-none"></div>
 
         {/* Hero Section */}
-        <div className="container mx-auto px-6 max-w-6xl z-10 text-center mb-16 pt-12">
+        <div className="relative isolate w-full flex flex-col justify-center min-h-[calc(100svh-5rem)] py-20 mb-16">
+        <PosterWall />
+        <div className="container mx-auto px-6 max-w-6xl z-10 text-center">
           <motion.div 
             initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
             className="flex items-center justify-center gap-4 mb-6"
           >
-            <span className="h-[1px] w-8 bg-[#EBC325]/40"></span>
+            <span className="hidden sm:block h-[1px] w-8 bg-[#EBC325]/40"></span>
             <span className="text-[10px] md:text-xs font-bold text-[#EBC325] uppercase tracking-[0.4em]">
               The future of African storytelling
             </span>
-            <span className="h-[1px] w-8 bg-[#EBC325]/40"></span>
+            <span className="hidden sm:block h-[1px] w-8 bg-[#EBC325]/40"></span>
           </motion.div>
 
           <motion.h1 
@@ -63,6 +66,7 @@ export const Home = () => {
             </Link>
           </motion.div>
         </div>
+        </div>
 
         {/* Featured Film Frame Placeholder using home image */}
         <div className="container mx-auto px-6 max-w-5xl mb-24 relative z-10">
@@ -70,24 +74,24 @@ export const Home = () => {
             initial={{ opacity: 0, y: 40 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.5, duration: 0.8 }}
-            className="relative aspect-video w-full bg-neutral-950 rounded-2xl overflow-hidden shadow-[0_0_50px_rgba(0,0,0,0.8)] border border-white/10 group"
+            className="relative md:aspect-video w-full bg-neutral-950 rounded-2xl overflow-hidden shadow-[0_0_50px_rgba(0,0,0,0.8)] border border-white/10 group"
           >
-            <div className="absolute inset-0 w-full h-full">
+            <div className="w-full md:absolute md:inset-0 md:h-full">
               {/* Visual Placeholder for high quality film imagery */}
               <img 
                 src={bi30Image} 
                 alt="BI30: The Courage To Know" 
                 referrerPolicy="no-referrer"
-                className="w-full h-full object-cover opacity-90 transition-transform duration-750 group-hover:scale-[1.01]"
+                className="w-full aspect-video md:h-full object-cover opacity-90 transition-transform duration-750 group-hover:scale-[1.01]"
               />
               
               {/* Vintage dark film screening layer */}
-              <div className="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-black/30 flex flex-col justify-between p-6 md:p-10">
+              <div className="flex flex-col gap-4 p-5 md:absolute md:inset-0 md:justify-between md:gap-0 md:bg-gradient-to-t md:from-black md:via-black/20 md:to-black/30 md:p-10">
                 <div className="flex justify-between items-start">
                   <span className="bg-[#EBC325]/10 text-[#EBC325] border border-[#EBC325]/30 px-3 py-1 font-mono text-[9px] uppercase tracking-widest rounded-xs">
-                    WORLD AIDS DAY
+                    CAMPUS CAMPAIGN
                   </span>
-                  <span className="text-[#EBC325] font-mono text-xs tracking-widest bg-black/60 px-2 py-1 rounded-sm">OGWA STUDIOS</span>
+                  <span className="hidden md:inline text-[#EBC325] font-mono text-xs tracking-widest bg-black/60 px-2 py-1 rounded-sm">OGWA STUDIOS</span>
                 </div>
 
                 <div className="text-left max-w-xl mt-auto">
@@ -95,13 +99,13 @@ export const Home = () => {
                     BI30: The Courage To Know
                   </h3>
                   <p className="text-gray-300 text-xs md:text-sm mt-1 mb-4 leading-relaxed">
-                    More than a short film, it is a nationwide movement to challenge HIV stigma and spark honest conversations. This World AIDS Day, help us take BI30 to campuses and communities.
+                    More than a short film, it is a nationwide movement to challenge HIV stigma and spark honest conversations. Help us take BI30 to campuses and communities.
                   </p>
                   <a
                     href="https://www.oncrowdr.com/explore/c/bi30-the-courage-to-know"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="btn-primary inline-flex items-center gap-3"
+                    className="btn-primary flex w-full items-center justify-center gap-3 md:inline-flex md:w-auto"
                   >
                     Support BI30
                     <ArrowRight className="w-4 h-4" />
@@ -142,10 +146,10 @@ export const Home = () => {
                 image: rainbowChristmasPoster
               },
               {
-                title: "SYV Podcast",
-                tag: "Ongoing Audio Series",
-                desc: "Nigeria's pioneering podcast dedicated to conversations around representation, identity, and lived experiences.",
-                image: svy
+                title: "She Was Here",
+                tag: "Documentary",
+                desc: "A memorial documentary by OGWA Studios, in partnership with the Women Advocates Research and Documentation Centre (WARDC), that takes a different approach to one of the most difficult conversations surrounding unsafe abortion in Lagos State.",
+                image: sheWasHere
               }
             ].map((work, idx) => (
               <div 
