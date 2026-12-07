@@ -1,7 +1,7 @@
 import { createHmac } from 'node:crypto';
 import { PDFDocument } from 'pdf-lib';
 import { describe, expect, it } from 'vitest';
-import { PRICE_KOBO, parseOrder, readPaidOrder } from '../server/book/order.js';
+import { PRICE_KOBO, parseOrder, readPaidOrder, totalKobo } from '../server/book/order.js';
 import { signDownload, verifyDownload, verifyWebhook } from '../server/book/security.js';
 import { stampPdf } from '../server/book/stamp.js';
 
@@ -33,7 +33,7 @@ describe('parseOrder', () => {
 
 describe('readPaidOrder', () => {
   const paid = {
-    status: 'success', amount: PRICE_KOBO, currency: 'NGN',
+    status: 'success', amount: PRICE_KOBO.ebook, currency: 'NGN',
     metadata: { product: 'blue-biro', order: { format: 'ebook', email: 'ada@example.com' } },
   };
 
@@ -43,10 +43,35 @@ describe('readPaidOrder', () => {
 
   it('refuses unpaid, underpaid, wrong-currency and unrelated transactions', () => {
     expect(readPaidOrder({ ...paid, status: 'abandoned' })).toBeNull();
-    expect(readPaidOrder({ ...paid, amount: PRICE_KOBO - 1 })).toBeNull();
+    expect(readPaidOrder({ ...paid, amount: PRICE_KOBO.ebook - 1 })).toBeNull();
     expect(readPaidOrder({ ...paid, currency: 'USD' })).toBeNull();
     expect(readPaidOrder({ ...paid, metadata: { film_id: 'zoe' } })).toBeNull();
     expect(readPaidOrder(null)).toBeNull();
+  });
+});
+
+describe('prices', () => {
+  const metadata = { product: 'blue-biro', order: paperback };
+  const paid = { status: 'success', currency: 'NGN', metadata };
+
+  it('charges 21,000 naira for the e-book and 27,000 for the paperback', () => {
+    expect(PRICE_KOBO).toEqual({ ebook: 2_100_000, paperback: 2_700_000 });
+  });
+
+  it('adds Paystack’s charge so OGWA receives the full price', () => {
+    expect(totalKobo('ebook')).toBe(2_142_132);
+    expect(totalKobo('paperback')).toBe(2_751_270);
+    for (const format of ['ebook', 'paperback'] as const) {
+      const total = totalKobo(format);
+      const paystackFee = Math.round(total * 0.015) + 100_00;
+      expect(total - paystackFee).toBeGreaterThanOrEqual(PRICE_KOBO[format]);
+      expect(total - paystackFee - PRICE_KOBO[format]).toBeLessThan(100);
+    }
+  });
+
+  it('refuses a paperback paid at the e-book price', () => {
+    expect(readPaidOrder({ ...paid, amount: 2_100_000 })).toBeNull();
+    expect(readPaidOrder({ ...paid, amount: 2_700_000 })?.format).toBe('paperback');
   });
 });
 
