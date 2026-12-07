@@ -7,13 +7,9 @@ import { Logo } from './Logo';
 const navLinks = [
   { name: 'Home', href: '/' },
   { name: 'Services', href: '/services' },
-  // Not live yet: shown only in local development.
-  ...(import.meta.env.DEV
-    ? [
-        { name: 'Stream', href: '/stream' },
-        { name: 'Publishing', href: '/publishing' },
-      ]
-    : []),
+  // Stream is not live yet: shown only in local development.
+  ...(import.meta.env.DEV ? [{ name: 'Stream', href: '/stream' }] : []),
+  { name: 'Publishing', href: '/publishing' },
   { name: 'Foundation', href: '/foundation' },
   { name: 'Stories', href: '/stories' },
   { name: 'Partners', href: '/partners' },
