@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import { ArrowRight } from 'lucide-react';
+import { PRICE_KOBO, totalKobo } from '../../../server/book/order';
 
 type Format = 'ebook' | 'paperback';
 
@@ -7,6 +8,9 @@ const FORMATS: { id: Format; label: string; note: string }[] = [
   { id: 'ebook', label: 'E-book', note: 'PDF download after payment' },
   { id: 'paperback', label: 'Paperback', note: 'Delivery fee paid separately' },
 ];
+
+const naira = (kobo: number) => `₦${(kobo / 100).toLocaleString('en-NG', { maximumFractionDigits: 2 })}`;
+const price = (format: Format) => naira(PRICE_KOBO[format]);
 
 const DELIVERY = [
   { name: 'name', label: 'Full name', autoComplete: 'name' },
@@ -57,7 +61,7 @@ export const BookOrderForm = () => {
                 <span className="block text-xs text-gray-500">{option.note}</span>
               </span>
             </span>
-            <span className="text-lg text-[#EBC325]">₦21,000</span>
+            <span className="text-lg text-[#EBC325]">{price(option.id)}</span>
           </label>
         ))}
       </fieldset>
@@ -78,13 +82,14 @@ export const BookOrderForm = () => {
 
       {format === 'paperback' && (
         <p className="mt-6 text-xs leading-relaxed text-gray-400">
-          ₦21,000 covers the book only. Delivery depends on where you are, so OGWA will contact you to arrange and collect it.
+          {price('paperback')} covers the book only. Delivery depends on where you are, so OGWA will contact you to arrange and collect it.
         </p>
       )}
       <p role="alert" className="mt-4 min-h-5 text-sm text-[#EBC325]">{error}</p>
       <button type="submit" disabled={isSending} className="btn-primary flex w-full items-center justify-center gap-3 disabled:opacity-60">
-        {isSending ? 'Opening Paystack' : 'Pay ₦21,000'} <ArrowRight className="w-4 h-4" />
+        {isSending ? 'Opening Paystack' : `Pay ${naira(totalKobo(format))}`} <ArrowRight className="w-4 h-4" />
       </button>
+      <p className="mt-3 text-center text-xs text-gray-500">Includes Paystack’s {naira(totalKobo(format) - PRICE_KOBO[format])} transaction charge.</p>
     </form>
   );
 };
