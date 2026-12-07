@@ -5,7 +5,7 @@ const BUCKET = 'books';
 const MASTER = 'blue-biro.pdf';
 const SIGNED_URL_SECONDS = 600;
 
-async function storage(path: string, init: RequestInit = {}): Promise<Response> {
+export async function storage(path: string, init: RequestInit = {}): Promise<Response> {
   const key = requireEnv('SUPABASE_SERVICE_ROLE_KEY');
   return fetch(`${requireEnv('SUPABASE_URL')}/storage/v1${path}`, {
     ...init,
