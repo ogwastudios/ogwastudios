@@ -4,12 +4,16 @@ import { Link } from 'react-router-dom';
 import { PageTransition } from '../components/PageTransition';
 import React from 'react';
 import { PosterWall } from '../components/PosterWall';
+import { ChristmasSaleCard } from '../components/book/ChristmasSaleCard';
+import { useChristmasSale } from '../components/useChristmasSale';
 import bi30Image from '../assets/images/bi30.jpg';
 import sheWasHere from '../assets/images/she-was-here.jpg';
 import rainbowChristmasPoster from '../assets/images/rfc.jpg';
 import sunsglory from '../assets/images/sgs.jpg';
 
 export const Home = () => {
+  const isSale = useChristmasSale();
+
   return (
     <PageTransition>
       <section className="relative min-h-screen flex flex-col items-center justify-center pb-20 overflow-hidden bg-black">
@@ -70,7 +74,7 @@ export const Home = () => {
 
         {/* Featured Film Frame Placeholder using home image */}
         <div className="container mx-auto px-6 max-w-5xl mb-24 relative z-10">
-          <motion.div
+          {isSale ? <ChristmasSaleCard /> : <motion.div
             initial={{ opacity: 0, y: 40 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.5, duration: 0.8 }}
@@ -113,7 +117,7 @@ export const Home = () => {
                 </div>
               </div>
             </div>
-          </motion.div>
+          </motion.div>}
         </div>
 
         {/* Selected Featured Works grid teaser */}
