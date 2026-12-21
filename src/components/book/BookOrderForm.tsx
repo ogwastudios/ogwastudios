@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react';
 import { ArrowRight } from 'lucide-react';
-import { PRICE_KOBO, totalKobo } from '../../../server/book/order';
+import { PRICE_KOBO, SALE_PERCENT, priceKobo, totalKobo } from '../../../server/book/order';
+import { useChristmasSale } from '../useChristmasSale';
 
 type Format = 'ebook' | 'paperback';
 
@@ -10,7 +11,6 @@ const FORMATS: { id: Format; label: string; note: string }[] = [
 ];
 
 const naira = (kobo: number) => `₦${(kobo / 100).toLocaleString('en-NG', { maximumFractionDigits: 2 })}`;
-const price = (format: Format) => naira(PRICE_KOBO[format]);
 
 const DELIVERY = [
   { name: 'name', label: 'Full name', autoComplete: 'name' },
@@ -28,6 +28,8 @@ export const BookOrderForm = () => {
   const [format, setFormat] = useState<Format>('ebook');
   const [error, setError] = useState('');
   const [isSending, setIsSending] = useState(false);
+  const isSale = useChristmasSale();
+  const price = (id: Format) => naira(priceKobo(id));
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -50,6 +52,12 @@ export const BookOrderForm = () => {
 
   return (
     <form onSubmit={submit}>
+      {isSale && (
+        <p className="mb-6 border-l-2 border-[#EBC325] pl-4 text-sm leading-relaxed text-gray-300">
+          <span className="block font-bold uppercase tracking-widest text-[#EBC325]">Christmas gift: {SALE_PERCENT}% off</span>
+          Normal prices return on 26 December.
+        </p>
+      )}
       <fieldset className="mb-8 border-t border-white/10">
         <legend className="sr-only">Choose a format</legend>
         {FORMATS.map((option) => (
@@ -61,7 +69,10 @@ export const BookOrderForm = () => {
                 <span className="block text-xs text-gray-500">{option.note}</span>
               </span>
             </span>
-            <span className="text-lg text-[#EBC325]">{price(option.id)}</span>
+            <span className="text-right">
+              {isSale && <s className="block text-xs text-gray-500">{naira(PRICE_KOBO[option.id])}</s>}
+              <span className="text-lg text-[#EBC325]">{price(option.id)}</span>
+            </span>
           </label>
         ))}
       </fieldset>
@@ -89,7 +100,7 @@ export const BookOrderForm = () => {
       <button type="submit" disabled={isSending} className="btn-primary flex w-full items-center justify-center gap-3 disabled:opacity-60">
         {isSending ? 'Opening Paystack' : `Pay ${naira(totalKobo(format))}`} <ArrowRight className="w-4 h-4" />
       </button>
-      <p className="mt-3 text-center text-xs text-gray-500">Includes Paystack’s {naira(totalKobo(format) - PRICE_KOBO[format])} transaction charge.</p>
+      <p className="mt-3 text-center text-xs text-gray-500">Includes Paystack’s {naira(totalKobo(format) - priceKobo(format))} transaction charge.</p>
     </form>
   );
 };
