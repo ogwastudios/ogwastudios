@@ -1,7 +1,7 @@
 import { createHmac } from 'node:crypto';
 import { PDFDocument } from 'pdf-lib';
 import { describe, expect, it } from 'vitest';
-import { PRICE_KOBO, parseOrder, readPaidOrder, totalKobo } from '../server/book/order.js';
+import { PRICE_KOBO, SALE_ENDS, isSaleOn, parseOrder, priceKobo, readPaidOrder, totalKobo } from '../server/book/order.js';
 import { signDownload, verifyDownload, verifyWebhook } from '../server/book/security.js';
 import { stampPdf } from '../server/book/stamp.js';
 
@@ -59,10 +59,10 @@ describe('prices', () => {
   });
 
   it('adds Paystack’s charge so OGWA receives the full price', () => {
-    expect(totalKobo('ebook')).toBe(2_751_270);
-    expect(totalKobo('paperback')).toBe(2_751_270);
+    expect(totalKobo('ebook', SALE_ENDS)).toBe(2_751_270);
+    expect(totalKobo('paperback', SALE_ENDS)).toBe(2_751_270);
     for (const format of ['ebook', 'paperback'] as const) {
-      const total = totalKobo(format);
+      const total = totalKobo(format, SALE_ENDS);
       const paystackFee = Math.round(total * 0.015) + 100_00;
       expect(total - paystackFee).toBeGreaterThanOrEqual(PRICE_KOBO[format]);
       expect(total - paystackFee - PRICE_KOBO[format]).toBeLessThan(100);
@@ -79,6 +79,36 @@ describe('prices', () => {
   it('refuses an underpaid paperback', () => {
     expect(readPaidOrder({ ...paid, amount: 2_100_000, paid_at: '2026-12-07T09:00:00.000Z' })).toBeNull();
     expect(readPaidOrder({ ...paid, amount: 2_700_000 })?.format).toBe('paperback');
+  });
+});
+
+describe('Christmas sale', () => {
+  const during = Date.parse('2026-12-24T12:00:00+01:00');
+  const sale = { status: 'success', currency: 'NGN', amount: 1_654_823, metadata: { product: 'blue-biro', order: paperback } };
+
+  it('ends at midnight in Lagos as the 26th begins', () => {
+    expect(SALE_ENDS).toBe(Date.parse('2026-12-25T23:00:00Z'));
+    expect(isSaleOn(SALE_ENDS - 1)).toBe(true);
+    expect(isSaleOn(SALE_ENDS)).toBe(false);
+  });
+
+  it('takes 40% off both formats and still adds Paystack\u2019s charge', () => {
+    for (const format of ['ebook', 'paperback'] as const) {
+      expect(priceKobo(format, during)).toBe(1_620_000);
+      expect(totalKobo(format, during)).toBe(1_654_823);
+      expect(priceKobo(format, SALE_ENDS)).toBe(2_700_000);
+    }
+  });
+
+  it('honours a sale checkout that was paid after the sale closed', () => {
+    const late = { ...sale, created_at: '2026-12-25T22:59:00.000Z', paid_at: '2026-12-25T23:05:00.000Z' };
+    expect(readPaidOrder(late)?.format).toBe('paperback');
+  });
+
+  it('refuses the sale price before the sale, after it, or with no date', () => {
+    expect(readPaidOrder({ ...sale, created_at: '2026-12-20T12:00:00.000Z' })).toBeNull();
+    expect(readPaidOrder({ ...sale, created_at: '2026-12-26T12:00:00.000Z' })).toBeNull();
+    expect(readPaidOrder(sale)).toBeNull();
   });
 });
 
